@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: solarshield-ai
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: SOLARSHIELD_HOST
+        value: 0.0.0.0
+      - key: SOLARSHIELD_SECRET_KEY
+        generateValue: true
+# Note: Free hosted instances use ephemeral filesystems; SQLite data may reset on redeploy/restart.
+# Attach a persistent disk or external database for durable production telemetry storage.
